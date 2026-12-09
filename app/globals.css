@@ -1,0 +1,144 @@
+﻿@import "tailwindcss";
+
+:root {
+  --background: #faf9f6;
+  --foreground: #171717;
+  --secondary: #686868;
+  --surface: #efeeea;
+  --divider: #deddd9;
+  --available: #378253;
+}
+
+[data-theme="dark"] {
+  --background: #111111;
+  --foreground: #f5f5f5;
+  --secondary: #999999;
+  --surface: #191919;
+  --divider: #303030;
+  --available: #75b689;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-secondary: var(--secondary);
+  --color-surface: var(--surface);
+  --color-divider: var(--divider);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-available: var(--available);
+  --container-portfolio: 72rem;
+}
+
+.page-spacing {
+  padding-block: clamp(2.5rem, 3.6vw, 3.75rem) clamp(2.5rem, 3vw, 3rem);
+}
+
+.page-flow {
+  display: grid;
+  row-gap: var(--section-gap, clamp(2rem, 2.9vw, 2.5rem));
+}
+
+.compact-page {
+  --section-gap: 2rem;
+  padding-block: clamp(1.75rem, 3vw, 2.75rem);
+}
+
+@media (min-width: 64rem) and (max-height: 50rem) {
+  .compact-page {
+    --section-gap: 1.5rem;
+    padding-block: 1.75rem;
+  }
+}
+
+.hero-heading {
+  font-size: clamp(2.125rem, 4.6vw, 4rem);
+  font-weight: 600;
+  letter-spacing: -0.065em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.page-heading {
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 1.08;
+}
+
+.section-heading {
+  font-size: clamp(1.25rem, 1.75vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.body-copy {
+  font-size: clamp(0.9375rem, 0.85rem + 0.2vw, 1.0625rem);
+  line-height: 1.6;
+}
+
+.compact-page .page-heading {
+  font-size: clamp(2.5rem, 3.6vw, 3rem);
+}
+
+.compact-page .section-heading {
+  font-size: clamp(1.125rem, 1.5vw, 1.25rem);
+}
+
+.compact-page .body-copy {
+  font-size: clamp(0.9375rem, 0.85rem + 0.2vw, 1rem);
+  line-height: 1.55;
+}
+
+:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 4px;
+}
+
+.theme-sun,
+[data-theme="dark"] .theme-moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-sun {
+  display: block;
+}
+
+.text-link {
+  position: relative;
+}
+
+.text-link::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: currentColor;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms ease;
+}
+
+.text-link:is(:hover, :focus-visible)::after {
+  transform: scaleX(1);
+}
+
+.link-arrow {
+  transition: transform 180ms ease;
+}
+
+:is(a:hover, a:focus-visible) .link-arrow {
+  transform: translate(2px, -2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-link::after,
+  .link-arrow {
+    transition: none;
+  }
+
+  :is(a:hover, a:focus-visible) .link-arrow {
+    transform: none;
+  }
+}
