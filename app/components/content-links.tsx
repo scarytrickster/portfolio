@@ -1,4 +1,4 @@
-﻿import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { site } from "../site";
@@ -8,17 +8,18 @@ export function RetroButton({ href, children, download = false }: {
   children: ReactNode;
   download?: boolean;
 }) {
+  const content = <span className="retro-button-content">{children}</span>;
   if (href.startsWith("/") && !download) {
-    return <Link href={href} className="retro-button">{children}</Link>;
+    return <Link href={href} className="retro-button">{content}</Link>;
   }
 
-  return <a href={href} download={download || undefined} className="retro-button">{children}</a>;
+  return <a href={href} download={download || undefined} className="retro-button">{content}</a>;
 }
 
 export function ResumeLink() {
   return (
     <RetroButton href={site.resumePath} download>
-      Download resume <ArrowDown size={15} aria-hidden="true" />
+      Download resume <ArrowDown className="link-arrow" size={15} aria-hidden="true" />
     </RetroButton>
   );
 }

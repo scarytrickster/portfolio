@@ -1,8 +1,9 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowUpRight, BriefcaseBusiness, GitFork, MapPin } from "lucide-react";
 import { Availability } from "../components/availability";
 import { Container } from "../components/container";
+import { PageBackground } from "../components/page-background";
 import { ResumeLink } from "../components/content-links";
 import { CopyEmail } from "../components/copy-email";
 import { RetroWindow } from "../components/retro-window";
@@ -20,6 +21,7 @@ export default function ContactPage() {
 
   return (
     <Container className="compact-page">
+      <PageBackground variant="dots" />
       <RetroWindow filename="contact.exe">
         <div className="grid gap-4 p-4 sm:p-5 md:grid-cols-[minmax(0,47fr)_minmax(0,53fr)] lg:gap-8 lg:p-6">
           <div>

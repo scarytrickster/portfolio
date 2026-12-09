@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { Check, Copy } from "lucide-react";
 import { useState } from "react";
@@ -22,8 +22,10 @@ export function CopyEmail({ email }: { email: string }) {
         onClick={copyEmail}
         className="retro-button"
       >
-        {status === "copied" ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
-        Copy email
+        <span className="retro-button-content">
+          {status === "copied" ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
+          Copy email
+        </span>
       </button>
       <span role="status" className="text-sm text-secondary not-empty:sm:ml-3">
         {status === "copied" && "Email copied."}

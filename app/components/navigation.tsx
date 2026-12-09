@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
@@ -19,10 +19,10 @@ export function Navigation() {
   const active = navigation.find(({ href }) => pathname === href || (
     href !== "/" && pathname.startsWith(`${href}/`)
   ))?.href;
-  const underline = hovered ?? focused ?? active;
+  const selected = hovered ?? focused ?? active;
 
   return (
-    <header className="border-b-2 border-divider bg-title-bar">
+    <header className="relative z-10 bg-title-bar">
       <Container className="grid grid-cols-[1fr_auto] items-center gap-x-4 pt-1 sm:min-h-[50px] sm:grid-cols-[1fr_auto_1fr] sm:pt-0">
         <Link href="/" className="col-start-1 row-start-1 flex min-h-11 w-fit items-center gap-2 text-base font-semibold">
           <AgentIcon />{name}
@@ -46,13 +46,13 @@ export function Navigation() {
                   onBlur={() => setFocused(null)}
                   className="relative flex min-h-11 min-w-11 items-center justify-center px-2 text-base font-medium text-secondary transition-colors duration-200 hover:text-foreground focus-visible:text-foreground aria-[current=page]:text-foreground motion-reduce:transition-none sm:min-h-[50px]"
                 >
-                  {label}
-                  {underline === href && (
+                  <span className="relative z-10 text-foreground">{label}</span>
+                  {selected === href && (
                     <motion.span
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-2 bottom-1 h-0.5 bg-foreground"
-                      layoutId={reduceMotion ? undefined : "navigation-underline"}
-                      transition={{ duration: 0.22, ease: [0.25, 0.1, 0.25, 1] }}
+                      className="nav-selection pointer-events-none absolute inset-x-0 inset-y-1.5 border-2 border-divider bg-background"
+                      layoutId={reduceMotion ? undefined : "navigation-selected-tab"}
+                      transition={{ duration: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
                     />
                   )}
                 </Link>

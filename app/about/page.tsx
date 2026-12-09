@@ -1,5 +1,6 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { Container } from "../components/container";
+import { PageBackground } from "../components/page-background";
 import { ResumeLink } from "../components/content-links";
 import { RetroWindow } from "../components/retro-window";
 import { education, site, skillGroups } from "../site";
@@ -9,6 +10,7 @@ export const metadata: Metadata = { title: "About" };
 export default function AboutPage() {
   return (
     <Container className="compact-page">
+      <PageBackground variant="grid" />
       <RetroWindow filename="about-tejas.txt">
         <div className="p-4 sm:p-5 lg:p-6">
           <h1 className="page-heading">A little about me.</h1>

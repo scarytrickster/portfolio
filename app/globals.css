@@ -1,4 +1,4 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 
 :root {
   --background: #ffffff;
@@ -80,17 +80,15 @@
   justify-content: center;
   gap: .5rem;
   padding: .35rem .7rem;
-  border: 2px solid var(--border);
-  background: var(--button);
+  position: relative;
+  border: 2px solid transparent;
   color: var(--foreground);
-  box-shadow: 3px 3px 0 var(--shadow);
   font-size: .9375rem;
   font-weight: 600;
-  cursor: pointer;
-  transition: background-color 140ms, color 140ms, transform 140ms, box-shadow 140ms;
+  transition: color 150ms;
 }
 
-.retro-button:is(:hover, :focus-visible), .quick-link:is(:hover, :focus-visible) {
+.quick-link:is(:hover, :focus-visible) {
   background: var(--foreground);
   color: var(--background);
 }
@@ -100,7 +98,6 @@
   padding-block: .2rem;
 }
 
-.retro-button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--shadow); }
 .quick-link:focus-visible { outline-offset: -5px; outline-color: currentColor; }
 .text-link { text-decoration: underline; text-underline-offset: .2em; }
 .link-arrow { transition: transform 150ms; }
@@ -125,4 +122,159 @@
 @media (prefers-reduced-motion: reduce) {
   .retro-button, .link-arrow { transition: none; }
   .retro-button:active, :is(a:hover, a:focus-visible) .link-arrow { transform: none; }
+}
+:root {
+  --pattern-ink: #111111;
+  --dots-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8' r='.85'/%3E%3C/svg%3E");
+  --grid-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M0 .5h24M.5 0v24' fill='none' stroke='black'/%3E%3C/svg%3E");
+  --pointer-arrow: url("/cursors/retro-arrow.svg") 2 2, default;
+  --pointer-hand: url("/cursors/retro-hand.svg") 10 2, pointer;
+}
+
+[data-theme="dark"] { --pattern-ink: #f5f5f5; }
+
+.page-pattern {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.page-pattern::before {
+  position: absolute;
+  inset: 0;
+  background-color: var(--pattern-ink);
+  opacity: .16;
+  content: "";
+}
+
+.page-pattern-dots::before { mask: var(--dots-mask) repeat; }
+.page-pattern-grid::before { mask: var(--grid-mask) repeat; opacity: .065; }
+
+.retro-tooltip-anchor { position: relative; }
+.retro-tooltip {
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  right: 0;
+  width: max-content;
+  padding: .2rem .45rem;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+  color: var(--foreground);
+  box-shadow: 2px 2px 0 var(--shadow);
+  visibility: hidden;
+  font-size: .8125rem;
+}
+
+.retro-tooltip-anchor:is(:hover, :focus-within) .retro-tooltip[data-dismissed="false"] { visibility: visible; }
+
+@media (hover: hover) and (pointer: fine) {
+  :root { cursor: var(--pointer-arrow); }
+
+  :where(input, textarea, [contenteditable]) { cursor: inherit; }
+
+  :is(a[href], button, summary, label[for], select, input:is([type="button"], [type="submit"], [type="reset"], [type="checkbox"], [type="radio"]), [role="button"], [role="link"]):not(:disabled, [aria-disabled="true"]) {
+    cursor: var(--pointer-hand);
+  }
+
+  :disabled, [aria-disabled="true"] { cursor: var(--pointer-arrow); }
+}
+
+
+
+@media (prefers-reduced-motion: no-preference) {
+  .app-shell, .app-shell header, .app-shell footer, .nav-selection, .retro-window, .dither, .page-pattern::before {
+    transition: background-color 170ms ease, color 170ms ease, border-color 170ms ease;
+  }
+}
+
+.retro-button::before,
+.retro-button-content {
+  pointer-events: none;
+  transform: translate(var(--magnet-x, 0px), var(--magnet-y, 0px));
+  transition: transform 150ms ease;
+}
+
+.retro-button::before {
+  position: absolute;
+  inset: -2px;
+  border: 2px solid var(--border);
+  background-color: var(--button);
+  box-shadow: 3px 3px 0 var(--shadow);
+  content: "";
+  transition: background-color 150ms, transform 150ms, box-shadow 150ms;
+}
+
+.retro-button-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+}
+
+.retro-button:is(:hover, :focus-visible) { color: var(--background); }
+.retro-button:is(:hover, :focus-visible)::before { background-color: var(--foreground); }
+
+.retro-button:active::before,
+.retro-button:active .retro-button-content {
+  transform: translate(calc(var(--magnet-x, 0px) + 2px), calc(var(--magnet-y, 0px) + 2px));
+}
+
+.retro-button:active::before { box-shadow: 1px 1px 0 var(--shadow); }
+
+.agent-control {
+  position: relative;
+  display: block;
+  aspect-ratio: 480 / 370;
+}
+
+.agent-artwork { position: absolute; inset: 0; width: 100%; height: 100%; }
+.agent-eye { transform-box: fill-box; transform-origin: center; }
+.agent-grin { opacity: 0; }
+.agent-status { max-width: 100%; }
+
+.project-window:is(:hover, :focus-within) {
+  outline: 1px solid var(--border);
+  outline-offset: -1px;
+}
+
+.project-window:is(:hover, :focus-within) > :first-child {
+  background-color: var(--foreground);
+  color: var(--background);
+}
+
+[data-theme="dark"] .project-window:is(:hover, :focus-within) > :first-child span[aria-hidden] > span {
+  border-color: var(--background);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .agent-pupil { transition: transform 125ms ease-out; }
+  .agent-wave { transform-origin: 188px 228px; }
+  .agent-antenna { transform-origin: 242px 83px; }
+  .agent-control:hover .agent-wave { animation: agent-wave 460ms ease-in-out; }
+  .agent-control:hover .agent-antenna { animation: agent-antenna 460ms ease-in-out; }
+  .agent-control:hover .agent-smile { opacity: 0; }
+  .agent-control:hover .agent-grin { opacity: 1; }
+  .project-window:is(:hover, :focus-within) .retro-button .link-arrow { transform: translate(2px, -2px); }
+  .project-window > :first-child { transition: background-color 150ms, color 150ms; }
+}
+
+@keyframes agent-wave {
+  0%, 100% { transform: rotate(0); }
+  28% { transform: rotate(8deg); }
+  53% { transform: rotate(-6deg); }
+  76% { transform: rotate(5deg); }
+}
+
+@keyframes agent-antenna {
+  0%, 100% { transform: rotate(0); }
+  40% { transform: rotate(-7deg); }
+  75% { transform: rotate(4deg); }
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .retro-button::before, .retro-button-content { transition: none; }
+  .retro-button:active::before, .retro-button:active .retro-button-content { transform: none; }
 }

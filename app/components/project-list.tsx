@@ -24,7 +24,7 @@ function ProjectWindow({ project, index }: { project: Project; index: number }) 
           <div className="mt-auto pt-1">
             <RetroButton href={project.repository}>
               View Project <span className="sr-only"> — {project.title} on GitHub</span>
-              <ArrowUpRight size={15} aria-hidden="true" />
+              <ArrowUpRight className="link-arrow" size={15} aria-hidden="true" />
             </RetroButton>
           </div>
         )}

@@ -1,7 +1,8 @@
-﻿import Image from "next/image";
+import { AgentMascot } from "./components/agent-mascot";
 import { ArrowUpRight, BrainCircuit, CodeXml, Workflow } from "lucide-react";
 import { Availability } from "./components/availability";
 import { Container } from "./components/container";
+import { PageBackground } from "./components/page-background";
 import { ExternalLink, ResumeLink, RetroButton } from "./components/content-links";
 import { site } from "./site";
 
@@ -26,6 +27,7 @@ const interests = [
 export default function Home() {
   return (
     <>
+      <PageBackground variant="interactive" />
       <Container className="home-hero grid items-center gap-x-6 gap-y-4 py-6 md:grid-cols-[minmax(0,57fr)_minmax(0,43fr)] lg:gap-x-10">
         <section aria-labelledby="hero-title">
           <h1 id="hero-title" className="hero-heading">Hello.<br />I&apos;m Tejas.</h1>
@@ -34,7 +36,7 @@ export default function Home() {
           <div className="mt-3"><Availability /></div>
           <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
             <div className="flex flex-wrap gap-3">
-              <RetroButton href="/projects">Explore my projects <ArrowUpRight size={15} aria-hidden="true" /></RetroButton>
+              <RetroButton href="/projects">Explore my projects <ArrowUpRight className="link-arrow" size={15} aria-hidden="true" /></RetroButton>
               <ResumeLink />
             </div>
             <div className="flex flex-wrap gap-x-4">
@@ -43,10 +45,7 @@ export default function Home() {
             </div>
           </div>
         </section>
-        <figure className="grid justify-items-center gap-1">
-          <Image src="/images/agent-01.svg" width={480} height={370} alt="Agent_01, a smiling CRT-headed robot waving" preload className="hero-agent" />
-          <figcaption className="border-2 border-divider bg-title-bar px-3 py-1 text-xs font-medium tracking-[.12em]">AGENT_01 — ONLINE</figcaption>
-        </figure>
+        <AgentMascot />
       </Container>
       <section className="dither border-t-2 border-divider" aria-labelledby="exploring">
         <Container className="home-exploring py-4">
