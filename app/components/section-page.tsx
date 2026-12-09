@@ -1,23 +1,16 @@
 ﻿import type { ReactNode } from "react";
 import { Container } from "./container";
 
-type SectionPageProps = {
+export function SectionPage({ title, description, children }: {
   title: string;
   description?: string;
-  compact?: boolean;
   children: ReactNode;
-};
-
-export function SectionPage({ title, description, compact = false, children }: SectionPageProps) {
+}) {
   return (
-    <Container className={`page-flow ${compact ? "compact-page" : "page-spacing"}`}>
-      <div>
-        <h1 className="page-heading">{title}</h1>
-        {description && (
-          <p className="body-copy mt-3 max-w-[40rem] text-secondary">{description}</p>
-        )}
-      </div>
-      {children}
+    <Container className="section-page py-5 lg:py-6">
+      <h1 className="text-[clamp(2.25rem,3.1vw,2.625rem)] leading-none font-semibold">{title}</h1>
+      {description && <p className="mt-2 text-[clamp(0.9375rem,1.25vw,1rem)] leading-snug text-secondary">{description}</p>}
+      <div className="mt-4">{children}</div>
     </Container>
   );
 }

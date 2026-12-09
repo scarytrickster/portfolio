@@ -1,10 +1,14 @@
-﻿export type Project = {
+import type { WorkflowSteps } from "./components/workflow-diagram";
+
+export type Project = {
   id: string;
   title: string;
   category: string;
   description: string;
   purpose: string;
   technologies: readonly string[];
+  previewSteps: WorkflowSteps;
+  previewCaption: string;
   features: readonly string[];
   achievements?: readonly string[];
   repository?: string;
@@ -14,9 +18,11 @@
 export const projects: readonly Project[] = [
   {
     id: "nanocode",
+    previewCaption: "Conceptual agent workflow.",
+    previewSteps: ["Repository", "Planner", "Parallel tasks", "Reflection"],
     title: "NanoCode",
     category: "Agentic AI",
-    description: "An autonomous LLM coding agent that plans and decomposes repository tasks.",
+    description: "An autonomous LLM coding agent for planning and breaking down repository tasks.",
     purpose: "Break down repository tasks and limit the context each task consumes.",
     technologies: ["Python", "LLMs", "OpenRouter", "Pytest"],
     features: [
@@ -24,17 +30,19 @@ export const projects: readonly Project[] = [
       "Repository filtering and context compression, with rate-limit handling, bounded retries, and failure isolation.",
     ],
     achievements: [
-      "Reduced context consumption by 92%, from 400K to 31K tokens.",
-      "Achieved a 2.9× speedup in parallel child-task execution using three workers.",
-      "Supported reliability with 554 deterministic offline tests.",
+      "92% less context used (400K → 31K tokens).",
+      "2.9× faster parallel child-task execution with three workers.",
+      "554 deterministic offline tests.",
     ],
     repository: "https://github.com/scarytrickster/Nanocode",
   },
   {
     id: "agentic-rag",
+    previewCaption: "Conceptual retrieval workflow.",
+    previewSteps: ["Query", "Intent routing", "Retrieval", "Reranking"],
     title: "Enterprise-Grade Agentic RAG Platform",
     category: "Generative AI",
-    description: "A retrieval-augmented generation pipeline with intent routing, semantic retrieval, and reranking.",
+    description: "An agentic RAG pipeline with intent routing, semantic retrieval, and reranking.",
     purpose: "Retrieve relevant context for each query and evaluate how well it supports generated answers.",
     technologies: ["Python", "LangGraph", "FastAPI", "Qdrant", "RAGAS", "Portkey"],
     features: [
@@ -43,16 +51,18 @@ export const projects: readonly Project[] = [
       "Uses LangSmith and Logfire for observability.",
     ],
     achievements: [
-      "Implemented RAGAS evaluation for faithfulness, context precision, and context recall using a 58-document adversarial corpus.",
+      "RAGAS evaluated faithfulness, context precision, and context recall on a 58-document adversarial corpus.",
     ],
     repository: "https://github.com/scarytrickster/Enterprise-Grade-Rag-app",
   },
   {
     id: "agentic-commerce",
+    previewCaption: "Conceptual shopping workflow.",
+    previewSteps: ["Shopper query", "Product retrieval", "Agent", "Approval"],
     title: "Agentic Commerce Platform",
     category: "Full-stack AI",
     status: "In progress",
-    description: "A full-stack commerce platform with natural-language product discovery and an approval-based shopping agent.",
+    description: "Full-stack commerce with natural-language product search, human approval for shopping-agent actions, and Razorpay payment signature verification.",
     purpose: "Help shoppers find products in natural language and retain control through human approval.",
     technologies: ["Python", "FastAPI", "LangGraph", "Next.js", "PostgreSQL", "Qdrant"],
     features: [

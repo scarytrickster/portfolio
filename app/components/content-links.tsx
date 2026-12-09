@@ -1,21 +1,32 @@
 ﻿import { ArrowDown, ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import type { ReactNode } from "react";
 import { site } from "../site";
 
-export const contentLinkClass = "text-link inline-flex min-h-11 w-fit items-center gap-2 text-sm font-medium";
+export function RetroButton({ href, children, download = false }: {
+  href: string;
+  children: ReactNode;
+  download?: boolean;
+}) {
+  if (href.startsWith("/") && !download) {
+    return <Link href={href} className="retro-button">{children}</Link>;
+  }
+
+  return <a href={href} download={download || undefined} className="retro-button">{children}</a>;
+}
 
 export function ResumeLink() {
   return (
-    <a href={site.resumePath} download className={contentLinkClass}>
-      Download resume <ArrowDown size={14} aria-hidden="true" />
-    </a>
+    <RetroButton href={site.resumePath} download>
+      Download resume <ArrowDown size={15} aria-hidden="true" />
+    </RetroButton>
   );
 }
 
-export function ExternalLink({ href, label, context }: { href: string; label: string; context?: string }) {
+export function ExternalLink({ href, label }: { href: string; label: string }) {
   return (
-    <a href={href} className={contentLinkClass}>
-      {label}{context && <span className="sr-only"> for {context}</span>}
-      <ArrowUpRight className="link-arrow" size={14} aria-hidden="true" />
+    <a href={href} className="text-link inline-flex min-h-11 w-fit items-center gap-1.5 text-base font-medium">
+      {label}<ArrowUpRight className="link-arrow" size={15} aria-hidden="true" />
     </a>
   );
 }

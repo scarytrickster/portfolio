@@ -6,11 +6,10 @@ export const metadata: Metadata = { title: "Projects" };
 
 export default function ProjectsPage() {
   return (
-    <SectionPage
-      title="Things I've built."
-      description="A collection of engineering projects, experiments and intelligent systems."
-    >
-      <ProjectList />
-    </SectionPage>
+    <div className="dither min-h-full">
+      <SectionPage title="Things I've built." description="Exploring AI and software engineering through practical projects.">
+        <ProjectList />
+      </SectionPage>
+    </div>
   );
 }

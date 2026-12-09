@@ -1,35 +1,34 @@
 ﻿import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Fredoka } from "next/font/google";
 import { Container } from "./components/container";
 import { Navigation } from "./components/navigation";
 import { ThemeProvider } from "./components/theme-provider";
+import { AgentIcon } from "./components/agent-icon";
 import { site } from "./site";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+const fredoka = Fredoka({ subsets: ["latin"], variable: "--font-fredoka", display: "swap" });
 
 export const metadata: Metadata = {
   title: { default: site.name, template: `%s | ${site.name}` },
   description: site.introduction,
+  icons: { icon: "/images/agent-icon.svg" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-      <body className="flex min-h-dvh flex-col bg-background font-sans text-foreground">
+    <html lang="en" suppressHydrationWarning className={fredoka.variable}>
+      <body className="app-shell bg-background font-sans text-foreground sm:border-2 sm:border-divider">
         <ThemeProvider>
-          <a className="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-background focus:p-3" href="#main">
+          <a className="sr-only focus:not-sr-only focus:absolute focus:z-20 focus:bg-background focus:p-3" href="#main">
             Skip to content
           </a>
           <Navigation />
-          <main id="main" tabIndex={-1} className="flex-1">
-            {children}
-          </main>
-          <footer className="shrink-0">
-            <Container className="flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-divider py-3.5 text-xs text-secondary">
-              <span>{site.name}</span>
-              <span>{site.location}</span>
+          <main id="main" tabIndex={-1} className="min-w-0">{children}</main>
+          <footer className="border-t-2 border-divider bg-title-bar">
+            <Container className="flex min-h-9 flex-wrap items-center justify-between gap-x-4 gap-y-1 py-1 text-sm">
+              <span className="flex items-center gap-2"><AgentIcon size={18} /><span className="font-medium">SYSTEM ONLINE</span></span>
+              <span>© {site.name}</span>
             </Container>
           </footer>
         </ThemeProvider>

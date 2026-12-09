@@ -21,11 +21,11 @@ export const site = {
   availability: "Available for internships",
   location: "Mumbai, India",
   introduction:
-    "Hey, I'm Tejas — a Computer Science student exploring the intersection of artificial intelligence, machine learning and software engineering.",
+    "I'm a Computer Science Engineering student exploring artificial intelligence, machine learning and software development. I'm fascinated by how machines learn and reason, and I enjoy turning that curiosity into intelligent applications and autonomous agents.",
   aboutIntroduction:
     "I'm Tejas Rapelli, a final-year Computer Science Engineering student in Mumbai. I'm interested in AI, machine learning and the software engineering that puts them to work.",
   engineeringInterests:
-    "I'm fascinated by how machines learn, reason and solve problems. I turn that curiosity into practical applications, autonomous agents and intelligent software systems.",
+    "I'm fascinated by how machines learn, reason and solve problems. I enjoy turning that curiosity into intelligent applications, autonomous agents and practical software systems.",
   contact: {
     email: "tejasrapelli2005@gmail.com",
     github: "https://github.com/scarytrickster",

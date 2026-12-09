@@ -20,7 +20,7 @@ export function CopyEmail({ email }: { email: string }) {
       <button
         type="button"
         onClick={copyEmail}
-        className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-sm border border-divider px-3 text-sm font-medium transition-colors hover:bg-surface motion-reduce:transition-none"
+        className="retro-button"
       >
         {status === "copied" ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
         Copy email

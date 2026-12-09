@@ -11,10 +11,10 @@ export function ThemeToggle() {
       type="button"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
       aria-label="Toggle light and dark theme"
-      className="theme-toggle grid size-11 cursor-pointer place-items-center rounded-full border border-divider text-secondary transition-colors duration-200 hover:bg-surface hover:text-foreground motion-reduce:transition-none"
+      className="quick-link grid size-11 cursor-pointer place-items-center border-2 border-divider bg-button"
     >
-      <Moon className="theme-moon" size={16} aria-hidden="true" />
-      <Sun className="theme-sun" size={16} aria-hidden="true" />
+      <Moon className="theme-moon" size={17} aria-hidden="true" />
+      <Sun className="theme-sun" size={17} aria-hidden="true" />
     </button>
   );
 }
