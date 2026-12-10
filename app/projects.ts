@@ -11,6 +11,7 @@ export type Project = {
   previewCaption: string;
   features: readonly string[];
   achievements?: readonly string[];
+  highlights?: readonly string[];
   repository?: string;
   status?: "In progress";
 };
@@ -40,7 +41,7 @@ export const projects: readonly Project[] = [
     id: "agentic-rag",
     previewCaption: "Conceptual retrieval workflow.",
     previewSteps: ["Query", "Intent routing", "Retrieval", "Reranking"],
-    title: "Enterprise-Grade Agentic RAG Platform",
+    title: "Agentic RAG Platform",
     category: "Generative AI",
     description: "An agentic RAG pipeline with intent routing, semantic retrieval, and reranking.",
     purpose: "Retrieve relevant context for each query and evaluate how well it supports generated answers.",
@@ -62,13 +63,17 @@ export const projects: readonly Project[] = [
     title: "Agentic Commerce Platform",
     category: "Full-stack AI",
     status: "In progress",
-    description: "Full-stack commerce with natural-language product search, human approval for shopping-agent actions, and Razorpay payment signature verification.",
+    description: "Full-stack commerce with natural-language product search, human approval for actions taken by the shopping agent, and Razorpay payment signature verification.",
     purpose: "Help shoppers find products in natural language and retain control through human approval.",
     technologies: ["Python", "FastAPI", "LangGraph", "Next.js", "PostgreSQL", "Qdrant"],
     features: [
       "Asynchronous PostgreSQL access with SQLAlchemy.",
       "Jina embeddings, Qdrant vector search, and Qwen3 reranking, with human-in-the-loop approval in the LangGraph shopping agent.",
       "JWT authentication, cart management, checkout, inventory validation, and Razorpay payments with signature verification.",
+    ],
+    highlights: [
+      "Product retrieval with Jina embeddings, Qdrant, and Qwen3 reranking.",
+      "Authenticated shopping cart, checkout, and inventory validation.",
     ],
     repository: "https://github.com/scarytrickster/agentic-commerce",
   },

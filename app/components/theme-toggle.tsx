@@ -31,7 +31,7 @@ export function ThemeToggle() {
         onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
         aria-label="Toggle light and dark theme"
         aria-describedby={tooltip}
-        className="grid size-11 place-items-center text-foreground"
+        className="grid size-11 place-items-center rounded-full text-foreground"
         whileHover={reduceMotion ? undefined : "hover"}
         whileTap={reduceMotion ? undefined : "press"}
       >
@@ -49,7 +49,7 @@ export function ThemeToggle() {
                 initial={reduceMotion ? false : { opacity: 0, rotate: 90, scale: 0.85 }}
                 animate={{ opacity: 1, rotate: 0, scale: 1 }}
                 exit={reduceMotion ? undefined : { opacity: 0, rotate: -90, scale: 0.85 }}
-                transition={{ duration: reduceMotion ? 0 : 0.2, ease: "easeInOut" }}
+                transition={{ duration: reduceMotion ? 0 : 0.15, ease: "easeInOut" }}
               >
                 <Icon size={iconSize} />
               </motion.span>

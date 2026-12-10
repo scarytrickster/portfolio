@@ -10,7 +10,7 @@ export const metadataBase = process.env.PORTFOLIO_URL
 const descriptions: Record<PortfolioPath, string> = {
   "/": "Tejas Rapelli’s portfolio, featuring projects in artificial intelligence, autonomous agents, and software engineering.",
   "/projects": "Explore Tejas Rapelli’s NanoCode, Agentic RAG, and Agentic Commerce projects.",
-  "/about": "Learn about Tejas Rapelli’s Computer Science Engineering education, interests, and technical skills.",
+  "/about": "Learn about Tejas Rapelli’s Computer Science and Engineering education, interests, and technical skills.",
   "/contact": "Contact Tejas Rapelli about internships, projects, or AI and software engineering.",
 };
 

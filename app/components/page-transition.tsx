@@ -71,7 +71,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
   }, [animate, beginEntry, pathname, scope]);
 
   return (
-    <div ref={scope} data-page-transition className="relative isolate h-full origin-top">
+    <div ref={scope} data-page-transition className="relative isolate flex flex-1 flex-col origin-top">
       {children}
     </div>
   );

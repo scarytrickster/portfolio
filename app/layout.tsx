@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { Fredoka } from "next/font/google";
+import { Geist_Mono, Inter } from "next/font/google";
 import { Container } from "./components/container";
-import { MagneticButtons } from "./components/magnetic-buttons";
+import { LiquidSurface } from "./components/liquid-surface";
 import { Navigation } from "./components/navigation";
 import { ThemeProvider } from "./components/theme-provider";
 import { TransitionStatus, TransitionStatusProvider } from "./components/transition-status";
@@ -10,7 +10,8 @@ import { site } from "./site";
 import { metadataBase, portfolioMetadata } from "./metadata";
 import "./globals.css";
 
-const fredoka = Fredoka({ subsets: ["latin"], variable: "--font-fredoka", display: "swap" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
 export const metadata: Metadata = {
   ...portfolioMetadata("/"),
@@ -20,20 +21,20 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning className={fredoka.variable}>
-      <body className="app-shell bg-background font-sans text-foreground sm:border-2 sm:border-divider">
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${mono.variable}`}>
+      <body className="app-shell bg-background font-sans text-foreground">
         <ThemeProvider>
           <TransitionStatusProvider>
-            <MagneticButtons />
+            <LiquidSurface />
             <a className="sr-only focus:not-sr-only focus:absolute focus:z-20 focus:bg-background focus:p-3" href="#main">
               Skip to content
             </a>
             <Navigation />
-            <main id="main" tabIndex={-1} className="relative isolate min-w-0">{children}</main>
-            <footer className="border-t-2 border-divider bg-title-bar">
-              <Container className="flex min-h-9 flex-wrap items-center justify-between gap-x-4 gap-y-1 py-1 text-sm">
+            <main id="main" tabIndex={-1} className="relative isolate flex min-h-0 min-w-0 flex-1 flex-col">{children}</main>
+            <footer className="shrink-0 border-t border-divider bg-title-bar">
+              <Container className="flex min-h-[2.125rem] flex-wrap items-center justify-between gap-x-4 gap-y-1 py-1 text-meta">
                 <span className="flex items-center gap-2"><AgentIcon size={18} /><TransitionStatus /></span>
-                <span>© {site.name}</span>
+                <span>© 2026 {site.name}</span>
               </Container>
             </footer>
           </TransitionStatusProvider>

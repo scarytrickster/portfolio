@@ -9,11 +9,12 @@ export function RetroButton({ href, children, download = false }: {
   download?: boolean;
 }) {
   const content = <span className="retro-button-content">{children}</span>;
+  const className = download ? "retro-button retro-button-secondary" : "retro-button";
   if (href.startsWith("/") && !download) {
-    return <Link href={href} className="retro-button">{content}</Link>;
+    return <Link href={href} className={className}>{content}</Link>;
   }
 
-  return <a href={href} download={download || undefined} className="retro-button">{content}</a>;
+  return <a href={href} download={download || undefined} className={className}>{content}</a>;
 }
 
 export function ResumeLink() {
@@ -26,7 +27,7 @@ export function ResumeLink() {
 
 export function ExternalLink({ href, label }: { href: string; label: string }) {
   return (
-    <a href={href} className="text-link inline-flex min-h-11 w-fit items-center gap-1.5 text-base font-medium">
+    <a href={href} className="text-link inline-flex min-h-11 w-fit items-center gap-1.5 text-sm font-medium">
       {label}<ArrowUpRight className="link-arrow" size={15} aria-hidden="true" />
     </a>
   );

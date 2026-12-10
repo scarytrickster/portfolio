@@ -1,9 +1,9 @@
-﻿import { site } from "../site";
+import { site } from "../site";
 
 export function Availability() {
   return (
-    <p className="flex items-center gap-2 text-sm font-medium text-secondary">
-      <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-available" />
+    <p className="availability-label flex items-center gap-1.5">
+      <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-available" />
       {site.availability}
     </p>
   );

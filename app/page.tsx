@@ -8,8 +8,8 @@ import { site } from "./site";
 
 const interests = [
   {
-    title: "AI & Machine Learning",
-    description: "Exploring how machines learn, reason and solve problems.",
+    title: "AI & machine learning",
+    description: "Exploring how machines learn, reason, and solve problems.",
     Icon: BrainCircuit,
   },
   {
@@ -18,7 +18,7 @@ const interests = [
     Icon: Workflow,
   },
   {
-    title: "Software Engineering",
+    title: "Software engineering",
     description: "Developing reliable and scalable software systems.",
     Icon: CodeXml,
   },
@@ -27,15 +27,15 @@ const interests = [
 export default function Home() {
   return (
     <>
-      <PageBackground variant="interactive" />
-      <Container className="home-hero grid items-center gap-x-6 gap-y-4 py-6 md:grid-cols-[minmax(0,57fr)_minmax(0,43fr)] lg:gap-x-10">
+      <PageBackground variant="dots" />
+      <Container className="page-spacing home-hero grid items-center gap-x-6 gap-y-6 pb-8 md:grid-cols-[minmax(0,57fr)_minmax(0,43fr)] lg:gap-x-10">
         <section aria-labelledby="hero-title">
-          <h1 id="hero-title" className="hero-heading">Hello.<br />I&apos;m Tejas.</h1>
-          <p className="mt-3 text-xl leading-tight font-semibold sm:text-2xl">Curious about AI. Passionate about building.</p>
-          <p className="home-intro mt-2 max-w-xl text-secondary">{site.introduction}</p>
+          <h1 id="hero-title" className="hero-heading">Hello.<br />I&apos;m <span className="hero-highlight">Tejas.</span></h1>
+          <p className="hero-subheading text-[1.375rem] leading-[1.3] font-semibold">Curious about AI. Passionate about building.</p>
+          <p className="home-intro body-copy mt-3 text-secondary">{site.introduction}</p>
           <div className="mt-3"><Availability /></div>
           <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-2.5">
               <RetroButton href="/projects">Explore my projects <ArrowUpRight className="link-arrow" size={15} aria-hidden="true" /></RetroButton>
               <ResumeLink />
             </div>
@@ -47,16 +47,16 @@ export default function Home() {
         </section>
         <AgentMascot />
       </Container>
-      <section className="dither border-t-2 border-divider" aria-labelledby="exploring">
-        <Container className="home-exploring py-4">
-          <h2 id="exploring" className="mb-2.5 text-[clamp(1.375rem,2vw,1.5rem)] leading-tight font-semibold">Currently exploring</h2>
+      <section className="dither border-t border-divider" aria-labelledby="exploring">
+        <Container className="home-exploring py-6">
+          <h2 id="exploring" className="section-heading mb-2">Currently exploring</h2>
           <ul role="list" className="grid gap-3 md:grid-cols-3">
             {interests.map(({ title, description, Icon }) => (
-              <li key={title} className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-2 border-2 border-divider bg-background p-2.5">
+              <li key={title} className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-2 rounded-2xl border-(length:--frame-width) border-card-edge bg-surface p-2">
                 <Icon className="mt-0.5" size={18} aria-hidden="true" />
                 <div>
-                  <h3 className="text-base leading-tight font-semibold">{title}</h3>
-                  <p className="mt-0.5 text-sm leading-snug text-secondary">{description}</p>
+                  <h3 className="card-heading">{title}</h3>
+                  <p className="mt-1 text-meta leading-relaxed text-secondary">{description}</p>
                 </div>
               </li>
             ))}

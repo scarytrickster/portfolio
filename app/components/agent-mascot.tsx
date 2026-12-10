@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { AgentArtwork } from "./agent-artwork";
+import { subscribeLiquidPointer } from "./liquid-surface";
 
 const online = "AGENT_01 — ONLINE";
 const reactions = [
@@ -28,8 +29,6 @@ export function AgentMascot() {
     const media = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
     let blinkTimer: number | undefined;
     let doubleTimer: number | undefined;
-    let frame: number | undefined;
-    let last: { x: number; y: number } | undefined;
     let animations: Animation[] = [];
 
     function canAnimate() {
@@ -54,9 +53,6 @@ export function AgentMascot() {
     }
 
     function resetEyes() {
-      if (frame !== undefined) cancelAnimationFrame(frame);
-      frame = undefined;
-      last = undefined;
       pupils.forEach((pupil) => { pupil.style.removeProperty("transform"); });
     }
 
@@ -68,36 +64,27 @@ export function AgentMascot() {
       scheduleBlink();
     }
 
-    function track(event: PointerEvent) {
-      if (event.pointerType !== "mouse" || !canAnimate()) return;
-      last = { x: event.clientX, y: event.clientY };
-      if (frame !== undefined) return;
-      frame = requestAnimationFrame(() => {
-        frame = undefined;
-        const pointer = last;
-        if (!pointer || !canAnimate()) return;
-        pupils.forEach((pupil) => {
-          const eye = pupil.parentElement?.firstElementChild?.getBoundingClientRect();
-          if (!eye) return;
-          const dx = pointer.x - eye.left - eye.width / 2;
-          const dy = pointer.y - eye.top - eye.height / 2;
-          const divisor = Math.max(50, Math.hypot(dx, dy));
-          // The original pupil is offset from the center of the white ellipse.
-          const x = 4 + 4 * dx / divisor;
-          const y = -2 + 4 * dy / divisor;
-          const boundary = Math.max(1, Math.hypot(x / 5.5, y / 7.5));
-          const moveX = x / boundary - 4;
-          const moveY = y / boundary + 2;
-          const limit = Math.max(1, Math.hypot(moveX, moveY) / 4);
-          pupil.style.transform = `translate(${moveX / limit}px, ${moveY / limit}px)`;
-        });
+    const unsubscribe = subscribeLiquidPointer((pointer) => {
+      if (!pointer) { resetEyes(); return; }
+      if (!canAnimate()) return;
+      pupils.forEach((pupil) => {
+        const eye = pupil.parentElement?.firstElementChild?.getBoundingClientRect();
+        if (!eye) return;
+        const dx = pointer.x - eye.left - eye.width / 2;
+        const dy = pointer.y - eye.top - eye.height / 2;
+        const divisor = Math.max(50, Math.hypot(dx, dy));
+        // The original pupil is offset from the center of the white ellipse.
+        const x = 4 + 4 * dx / divisor;
+        const y = -2 + 4 * dy / divisor;
+        const boundary = Math.max(1, Math.hypot(x / 5.5, y / 7.5));
+        const moveX = x / boundary - 4;
+        const moveY = y / boundary + 2;
+        const limit = Math.max(1, Math.hypot(moveX, moveY) / 4);
+        pupil.style.transform = `translate(${moveX / limit}px, ${moveY / limit}px)`;
       });
-    }
+    });
 
     scheduleBlink();
-    window.addEventListener("pointermove", track, { passive: true });
-    window.addEventListener("blur", resetEyes);
-    document.documentElement.addEventListener("pointerleave", resetEyes);
     document.addEventListener("visibilitychange", resetAnimation);
     media.addEventListener("change", resetAnimation);
 
@@ -107,9 +94,7 @@ export function AgentMascot() {
       window.clearTimeout(reactionTimer.current);
       animations.forEach((animation) => animation.cancel());
       resetEyes();
-      window.removeEventListener("pointermove", track);
-      window.removeEventListener("blur", resetEyes);
-      document.documentElement.removeEventListener("pointerleave", resetEyes);
+      unsubscribe();
       document.removeEventListener("visibilitychange", resetAnimation);
       media.removeEventListener("change", resetAnimation);
     };
@@ -124,7 +109,7 @@ export function AgentMascot() {
   }
 
   return (
-    <figure className="grid min-w-0 justify-items-center gap-1">
+    <figure className="mascot-panel grid min-w-0 justify-items-center gap-1">
       <button
         ref={button}
         type="button"
@@ -136,7 +121,7 @@ export function AgentMascot() {
       >
         <AgentArtwork dots={dots} />
       </button>
-      <figcaption className="agent-status grid border-2 border-divider bg-title-bar px-3 py-1 text-center text-xs font-medium tracking-[.12em]">
+      <figcaption className="agent-status grid rounded-full border border-divider bg-background font-mono px-3 py-1 text-center text-xs font-medium tracking-[.12em]">
         {reactions.map((message) => <span key={message} aria-hidden="true" className="invisible col-start-1 row-start-1">{message}</span>)}
         <span role="status" className="col-start-1 row-start-1">{reaction ?? (hovered ? reactions[0] : online)}</span>
       </figcaption>

@@ -50,7 +50,7 @@ export function TransitionStatus() {
   const status = useContext(StatusContext);
 
   return (
-    <span className="grid font-medium">
+    <span className="system-status grid font-mono text-meta font-medium">
       <span aria-hidden="true" className="invisible col-start-1 row-start-1">{openingMessages["/about"]}</span>
       <span className="col-start-1 row-start-1">{status}</span>
     </span>
