@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
+import { portfolioMetadata } from "../metadata";
 import { Container } from "../components/container";
 import { PageBackground } from "../components/page-background";
 import { ResumeLink } from "../components/content-links";
 import { RetroWindow } from "../components/retro-window";
 import { education, site, skillGroups } from "../site";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata = portfolioMetadata("/about", "About");
 
 export default function AboutPage() {
   return (

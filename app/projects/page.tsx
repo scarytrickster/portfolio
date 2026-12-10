@@ -1,8 +1,8 @@
-﻿import type { Metadata } from "next";
+import { portfolioMetadata } from "../metadata";
 import { ProjectList } from "../components/project-list";
 import { SectionPage } from "../components/section-page";
 
-export const metadata: Metadata = { title: "Projects" };
+export const metadata = portfolioMetadata("/projects", "Projects");
 
 export default function ProjectsPage() {
   return (

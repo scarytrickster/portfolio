@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { portfolioMetadata } from "../metadata";
 import Image from "next/image";
 import { ArrowUpRight, BriefcaseBusiness, GitFork, MapPin } from "lucide-react";
 import { Availability } from "../components/availability";
@@ -9,7 +9,7 @@ import { CopyEmail } from "../components/copy-email";
 import { RetroWindow } from "../components/retro-window";
 import { site } from "../site";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata = portfolioMetadata("/contact", "Contact");
 
 const socialLinks = [
   { label: "GitHub", description: "Explore my code and projects.", href: site.contact.github, Icon: GitFork },

@@ -37,7 +37,7 @@ export function ProjectList() {
   return (
     <ol role="list" className="grid items-stretch gap-4 md:grid-cols-2 lg:grid-cols-3">
       {projects.map((project, index) => (
-        <li key={project.id} className="min-w-0">
+        <li key={project.id} className="min-w-0" data-project-entry>
           <ProjectWindow project={project} index={index} />
         </li>
       ))}
