@@ -23,12 +23,12 @@ export function Navigation() {
 
   return (
     <header className="relative z-10 bg-title-bar">
-      <Container className="grid grid-cols-[1fr_auto] items-center gap-x-4 pt-1 sm:min-h-[50px] sm:grid-cols-[1fr_auto_1fr] sm:pt-0">
+      <Container className="grid grid-cols-[1fr_auto] items-center gap-x-4 max-sm:w-[calc(100%-2rem)] sm:min-h-[50px] sm:grid-cols-[1fr_auto_1fr]">
         <Link href="/" className="col-start-1 row-start-1 flex min-h-11 w-fit items-center gap-2 text-base font-semibold">
           <AgentIcon />{name}
         </Link>
         <nav aria-label="Primary" className="col-span-2 col-start-1 row-start-2 sm:col-span-1 sm:col-start-2 sm:row-start-1" onPointerLeave={() => setHovered(null)}>
-          <ul className="flex flex-wrap justify-between sm:justify-start sm:gap-x-3">
+          <ul className="grid grid-cols-4 sm:flex sm:flex-wrap sm:justify-start sm:gap-x-3">
             {navigation.map(({ href, label }) => (
               <li key={href}>
                 <Link
@@ -44,13 +44,13 @@ export function Navigation() {
                     }
                   }}
                   onBlur={() => setFocused(null)}
-                  className="relative flex min-h-11 min-w-11 items-center justify-center px-2 text-base font-medium text-secondary transition-colors duration-200 hover:text-foreground focus-visible:text-foreground aria-[current=page]:text-foreground motion-reduce:transition-none sm:min-h-[50px]"
+                  className="relative flex min-h-11 min-w-11 items-center justify-center px-1 text-[0.9375rem] font-medium sm:px-2 sm:text-base text-secondary transition-colors duration-200 hover:text-foreground focus-visible:text-foreground aria-[current=page]:text-foreground motion-reduce:transition-none sm:min-h-[50px]"
                 >
                   <span className="relative z-10 text-foreground">{label}</span>
                   {selected === href && (
                     <motion.span
                       aria-hidden="true"
-                      className="nav-selection pointer-events-none absolute inset-x-0 inset-y-1.5 border-2 border-divider bg-background"
+                      className="nav-selection pointer-events-none absolute inset-x-1 inset-y-1.5 sm:inset-x-0 border-2 border-divider bg-background"
                       layoutId={reduceMotion ? undefined : "navigation-selected-tab"}
                       transition={{ duration: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
                     />

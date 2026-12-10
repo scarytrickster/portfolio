@@ -155,7 +155,7 @@
 .retro-tooltip {
   position: absolute;
   z-index: 1;
-  top: 100%;
+  top: calc(100% + 3px);
   right: 0;
   width: max-content;
   padding: .2rem .45rem;
@@ -167,7 +167,20 @@
   font-size: .8125rem;
 }
 
-.retro-tooltip-anchor:is(:hover, :focus-within) .retro-tooltip[data-dismissed="false"] { visibility: visible; }
+@media (width < 40rem) {
+  .nav-selection { box-shadow: 2px 2px 0 var(--shadow); }
+  .retro-tooltip { top: calc(100% + 2.75rem); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .retro-tooltip-anchor:is([data-mouse-hovered="true"], :has(button:focus-visible)) .retro-tooltip[data-dismissed="false"] {
+    visibility: visible;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .retro-tooltip { display: none; }
+}
 
 @media (hover: hover) and (pointer: fine) {
   :root { cursor: var(--pointer-arrow); }

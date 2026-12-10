@@ -3,7 +3,7 @@
 import { Moon, Sun } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useTheme } from "next-themes";
-import { useId, useState, useSyncExternalStore } from "react";
+import { useEffect, useId, useState, useSyncExternalStore } from "react";
 
 const subscribe = () => () => {};
 const iconSize = 24;
@@ -13,14 +13,39 @@ export function ThemeToggle() {
   const hydrated = useSyncExternalStore(subscribe, () => true, () => false);
   const reduceMotion = useReducedMotion();
   const tooltip = useId();
+  const [mouseHovered, setMouseHovered] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const ready = hydrated && resolvedTheme !== undefined;
   const Icon = resolvedTheme === "dark" ? Sun : Moon;
 
+  useEffect(() => {
+    if (!mouseHovered) return;
+
+    function dismissOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") setDismissed(true);
+    }
+
+    window.addEventListener("keydown", dismissOnEscape);
+    return () => window.removeEventListener("keydown", dismissOnEscape);
+  }, [mouseHovered]);
+
   return (
     <div
       className="retro-tooltip-anchor"
-      onPointerLeave={() => setDismissed(false)}
+      data-mouse-hovered={mouseHovered}
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") {
+          setMouseHovered(true);
+          setDismissed(false);
+        }
+      }}
+      onPointerLeave={() => {
+        setMouseHovered(false);
+        setDismissed(false);
+      }}
+      onPointerDown={(event) => {
+        if (event.pointerType !== "mouse") setMouseHovered(false);
+      }}
       onBlur={() => setDismissed(false)}
       onKeyDown={(event) => {
         if (event.key === "Escape") setDismissed(true);
